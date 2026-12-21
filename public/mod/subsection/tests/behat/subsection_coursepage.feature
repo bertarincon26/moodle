@@ -57,8 +57,8 @@ Feature: Users view subsections on course page
     When I log in as "teacher1"
     And I am on "Course 1" course homepage with editing mode on
     # Add an assignment to the top of Subsection1.
-    And I hover "Insert an activity or resource before 'Page1 in Subsection1'" "button"
-    And I press "Insert an activity or resource before 'Page1 in Subsection1'"
+    And I hover "Add an activity or resource before 'Page1 in Subsection1'" "button"
+    And I press "Add an activity or resource before 'Page1 in Subsection1'"
     And I click on "Add a new Assignment" "link" in the "Add an activity or resource" "dialogue"
     And I click on "Add selected activity" "button" in the "Add an activity or resource" "dialogue"
     And I set the following fields to these values:
@@ -74,8 +74,8 @@ Feature: Users view subsections on course page
   Scenario: Teacher can create activities between subsections on course page
     When I log in as "teacher1"
     And I am on "Course 1" course homepage with editing mode on
-    And I hover "Insert content before 'Subsection2'" "button"
-    And I press "Insert content before 'Subsection2'"
+    And I hover "Add content before 'Subsection2'" "button"
+    And I press "Add content before 'Subsection2'"
     And I click on "Activity or resource" "button" in the ".dropdown-menu.show" "css_element"
     And I click on "Add a new Assignment" "link" in the "Add an activity or resource" "dialogue"
     And I click on "Add selected activity" "button" in the "Add an activity or resource" "dialogue"
@@ -98,8 +98,8 @@ Feature: Users view subsections on course page
   Scenario: Teacher can create a subsection between activities
     When I log in as "teacher1"
     And I am on "Course 1" course homepage with editing mode on
-    And I hover "Insert content before 'New page'" "button"
-    And I press "Insert content before 'New page'"
+    And I hover "Add content before 'New page'" "button"
+    And I press "Add content before 'New page'"
     And I click on "Subsection" "link" in the ".dropdown-menu.show" "css_element"
     Then I should see "New subsection" in the "Section 3" "section"
     And "New database" "text" should appear before "New subsection" "text"
@@ -121,8 +121,8 @@ Feature: Users view subsections on course page
   Scenario: Teacher can create an activity between activities
     When I log in as "teacher1"
     And I am on "Course 1" course homepage with editing mode on
-    And I hover "Insert content before 'New page'" "button"
-    And I press "Insert content before 'New page'"
+    And I hover "Add content before 'New page'" "button"
+    And I press "Add content before 'New page'"
     And I click on "Activity or resource" "button" in the ".dropdown-menu.show" "css_element"
     And I click on "Add a new Forum" "link" in the "Add an activity or resource" "dialogue"
     And I click on "Add selected activity" "button" in the "Add an activity or resource" "dialogue"

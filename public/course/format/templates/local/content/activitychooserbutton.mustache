@@ -39,24 +39,24 @@
 {{! Dropdown with "add a new activity or resource" item and any other action links. }}
 {{#hasactionlinks}}
 <div class="dropdown">
-    <button class="btn add-content d-flex justify-content-center align-items-center icon-no-margin"
+    <button class="mds-btn btn btn-secondary mds-btn--size-md add-content icon-no-margin"
             type="button"
             id="dropdownMenuButton-{{#modid}}{{modid}}{{/modid}}{{^modid}}{{uniqid}}{{/modid}}"
             data-bs-toggle="dropdown"
             data-action="open-addingcontent"
             {{#modid}}
             data-beforemod="{{modid}}"
-            aria-label="{{#str}}insertcontentbefore, core, { "activityname": {{#quote}} {{activityname}} {{/quote}} } {{/str}}"
+            aria-label="{{#str}}addcontentbefore, core, { "activityname": {{#quote}} {{activityname}} {{/quote}} } {{/str}}"
             {{/modid}}
             {{^modid}}
-            aria-label="{{#str}}insertcontentsection, core, { "sectionname": {{#quote}} {{sectionname}} {{/quote}} } {{/str}}"
+            aria-label="{{#str}}addcontentsection, core, { "sectionname": {{#quote}} {{sectionname}} {{/quote}} } {{/str}}"
             {{/modid}}
             aria-haspopup="true"
             aria-expanded="false"
             tabindex="0"
             title="{{#str}}addcontent, core{{/str}}"
     >
-        <span class="me-2">{{#pix}} t/add, core {{/pix}}</span>{{#str}}addcontent, core{{/str}}
+        {{#pix}} t/add, core {{/pix}}{{#str}}addcontent, core{{/str}}
     </button>
     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton-{{#modid}}{{modid}}{{/modid}}{{^modid}}{{uniqid}}{{/modid}}">
         {{> core_courseformat/local/content/addresourceoractivitybutton }}

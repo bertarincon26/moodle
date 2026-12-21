@@ -37455,11 +37455,29 @@ button.section-collapsemenu:hover .collapsemenu-text {
   opacity: 1;
   visibility: visible;
 }
-.course-content .divider:has(.btn.add-content:hover) hr {
-  border-color: #0f6cbf;
+
+.course-content .activity > .divider,
+.course-content .changenumsections .divider {
+  min-height: 1.0625rem;
+  transition: min-height 0.15s ease-out;
 }
-.changenumsections.disabled .course-content .divider:has(.btn.add-content:hover) hr {
-  border-color: var(--bs-gray-200);
+.course-content .activity > .divider:hover, .course-content .activity > .divider:focus-within,
+.course-content .changenumsections .divider:hover,
+.course-content .changenumsections .divider:focus-within {
+  min-height: 2.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-content .activity > .divider,
+  .course-content .changenumsections .divider {
+    transition: none;
+  }
+}
+
+.course-content .activity > .divider hr {
+  border-top-color: transparent;
+}
+.course-content .activity > .divider:hover hr, .course-content .activity > .divider:focus-within hr {
+  border-top-color: var(--bs-gray-200);
 }
 
 .activity:focus-within + .activity .divider .divider-content,
@@ -37473,36 +37491,15 @@ button.section-collapsemenu:hover .collapsemenu-text {
   display: none;
 }
 
-.course-content .divider .btn.add-content {
+.course-content .divider .add-content {
   position: relative;
   z-index: 1;
-  border-radius: 0.6rem;
-  color: var(--bs-gray-700);
-  background-color: var(--bs-gray-300);
-  padding: 0.5rem 0.75rem;
-  line-height: 1;
 }
-.course-content .divider .btn.add-content:hover, .course-content .divider .btn.add-content:focus {
-  color: #ffffff;
-  background-color: #0f6cbf;
-}
-.course-content .divider .btn.add-content .icon {
-  width: 14px;
-  height: 14px;
-  font-size: 14px;
-}
-.changenumsections.disabled .course-content .divider .btn.add-content {
-  color: var(--bs-gray-500);
-  background-color: var(--bs-gray-200);
-  outline: none;
-  box-shadow: none;
+.course-content .divider .add-content.disabled {
+  color: var(--mds-text-muted);
+  background-color: var(--mds-bg-interactive-secondary-disabled);
+  opacity: 1;
   pointer-events: auto;
-}
-.changenumsections.disabled .course-content .divider .btn.add-content:hover, .changenumsections.disabled .course-content .divider .btn.add-content:focus {
-  color: var(--bs-gray-500);
-  background-color: var(--bs-gray-200);
-  outline: none;
-  box-shadow: none;
 }
 
 /* Activity and section title rename trigger */

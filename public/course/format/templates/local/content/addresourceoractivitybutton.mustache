@@ -30,7 +30,7 @@
     }
 }}
 <button class="section-modchooser section-modchooser-link {{!
-    }}{{^hasactionlinks}}btn add-content d-flex justify-content-center align-items-center icon-no-margin{{/hasactionlinks}}{{!
+    }}{{^hasactionlinks}}mds-btn btn btn-secondary mds-btn--size-md add-content icon-no-margin{{/hasactionlinks}}{{!
     }}{{#hasactionlinks}}dropdown-item{{/hasactionlinks}}"
     data-action="open-chooser"
     data-sectionnum="{{sectionnum}}"
@@ -43,21 +43,13 @@
     {{#sectionreturnid}}data-sectionreturnid="{{.}}"{{/sectionreturnid}}
     {{#modid}}
         data-beforemod="{{modid}}"
-        aria-label="{{#str}}insertresourceoractivitybefore, core, { "activityname": {{#quote}} {{activityname}} {{/quote}} } {{/str}}"
+        aria-label="{{#str}}addresourceoractivitybefore, core, { "activityname": {{#quote}} {{activityname}} {{/quote}} } {{/str}}"
         tabindex="0"
         title="{{#str}}addresourceoractivity, core{{/str}}"
     {{/modid}}
 >
     {{^hasactionlinks}}
-        {{#modid}}
-            {{#pix}} t/add, core {{/pix}}
-        {{/modid}}
-        {{^modid}}
-            <div>
-                <span class="me-2">{{#pix}} t/add, core {{/pix}}</span>
-                <span class="activity-add-text">{{#str}}addresourceoractivity, core{{/str}}</span>
-            </div>
-        {{/modid}}
+        {{#pix}} t/add, core {{/pix}}<span class="activity-add-text">{{#str}}addresourceoractivity, core{{/str}}</span>
     {{/hasactionlinks}}
     {{#hasactionlinks}}
         {{#pix}} i/activities, core {{/pix}}{{#str}}activityorresource, core{{/str}}

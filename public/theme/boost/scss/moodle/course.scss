@@ -10,6 +10,9 @@ $divider-color: var(--#{$prefix}gray-200) !default;
 $divider-stripe-color: var(--#{$prefix}gray-100) !default;
 $divider-width: 1px !default;
 $divider-hover-color: $primary !default;
+$activity-divider-height: 1.0625rem !default;
+// The 28px md design system Button with $mds-spacing-xs above and below.
+$activity-divider-open-height: 2.75rem !default;
 
 /* Course content */
 
@@ -747,13 +750,32 @@ button.section-collapsemenu {
             visibility: visible;
         }
     }
-    // Style the hr divider when the "Add content" button is hovered.
-    &:has(.btn.add-content:hover) {
+}
+
+// Between activities and between sections, the gap opens when it is hovered or focused, so the
+// divider button fits between the cards instead of overlapping them.
+.course-content .activity > .divider,
+.course-content .changenumsections .divider {
+    min-height: $activity-divider-height;
+    transition: min-height 0.15s ease-out;
+    &:hover,
+    &:focus-within {
+        min-height: $activity-divider-open-height;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+// Between activities, the divider line stays hidden until the gap is hovered or focused.
+.course-content .activity > .divider {
+    hr {
+        border-top-color: transparent;
+    }
+    &:hover,
+    &:focus-within {
         hr {
-            border-color: $divider-hover-color;
-            .changenumsections.disabled & {
-                border-color: var(--#{$prefix}gray-200);
-            }
+            border-top-color: $divider-color;
         }
     }
 }
@@ -772,37 +794,16 @@ button.section-collapsemenu {
     display: none;
 }
 
-// Custom buttons for dividers.
-.course-content .divider .btn.add-content {
+// The divider buttons are the design system Button. Keep them above the divider line.
+.course-content .divider .add-content {
     position: relative;
     z-index: 1;
-    @include border-radius($border-radius-lg);
-    color: var(--#{$prefix}gray-700);
-    background-color: var(--#{$prefix}gray-300);
-    padding: map-get($spacers, 2) ($spacer * 0.75);
-    line-height: 1;
-    &:hover,
-    &:focus {
-        color: color-contrast($primary);
-        background-color: $primary;
-    }
-    .icon {
-        width: 14px;
-        height: 14px;
-        font-size: 14px;
-    }
-    .changenumsections.disabled & {
-        color: var(--#{$prefix}gray-500);
-        background-color: var(--#{$prefix}gray-200);
-        outline: none;
-        box-shadow: none;
-        &:hover,
-        &:focus {
-            color: var(--#{$prefix}gray-500);
-            background-color: var(--#{$prefix}gray-200);
-            outline: none;
-            box-shadow: none;
-        }
+    // "Add section" is a link, so it is disabled with a class rather than the attribute the
+    // design system Button styles. Use the same disabled colours.
+    &.disabled {
+        color: var(--mds-text-muted);
+        background-color: var(--mds-bg-interactive-secondary-disabled);
+        opacity: 1;
         pointer-events: auto; // Restore pointer events for the disabled button so we can see the tooltip.
     }
 }

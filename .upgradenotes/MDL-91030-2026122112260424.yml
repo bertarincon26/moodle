@@ -1,0 +1,23 @@
+issueNumber: MDL-91030
+notes:
+  core_courseformat:
+    - message: >-
+        The "Add content" and "Add section" divider buttons in the
+        `core_courseformat/local/content/activitychooserbutton`,
+        `core_courseformat/local/content/addresourceoractivitybutton` and
+        `core_courseformat/local/content/section/addsectiondivider` templates
+        now use the design system Button markup (`mds-btn btn btn-secondary
+        mds-btn--size-md`), and the "Add section" divider button now shows its
+        label. Boost no longer colours `.course-content .divider .btn.add-content`,
+        so theme overrides of these templates should use the same design system
+        Button classes. The divider line between activities is now only shown
+        when the gap is hovered or focused.
+      type: changed
+  core:
+    - message: >-
+        The `insertcontentbefore`, `insertcontentsection` and
+        `insertresourceoractivitybefore` strings have been deprecated. Use the
+        new `addcontentbefore`, `addcontentsection` and
+        `addresourceoractivitybefore` strings instead, which contain the
+        visible label of the buttons they name.
+      type: deprecated
